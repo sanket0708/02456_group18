@@ -26,6 +26,7 @@ export OMP_NUM_THREADS=4
 export MKL_NUM_THREADS=4
 # Keep Hugging Face cache consistent with the pre-download command in README.
 export HF_HOME="${HF_HOME:-$PWD/.hf_cache}"
+export PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}"
 [[ -f "conf/model/$MODEL.yaml" ]] || { echo "Unknown MODEL=$MODEL" >&2; exit 2; }
 case "$TASK" in regression|classification) ;; *) echo "Invalid TASK=$TASK" >&2; exit 2;; esac
 nvidia-smi

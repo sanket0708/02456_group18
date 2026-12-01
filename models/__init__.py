@@ -5,5 +5,10 @@ forward(batch) -> [batch, n_targets] predictions. Readout heads are in models/re
 The LightGBM baseline (models/gbm.py, model.type=lightgbm) is handled separately in finetune.py."""
 from models.atom_jepa import AtomJEPAModel
 from models.baselines import FeatureModel
+from models.molformer import MoLFormerModel
 
-MODELS = {'atom_jepa': AtomJEPAModel, 'features': FeatureModel}
+MODELS = {
+    'atom_jepa': AtomJEPAModel,
+    'features': FeatureModel,
+    'molformer': MoLFormerModel,
+}

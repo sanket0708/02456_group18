@@ -1,0 +1,19 @@
+# @package _global_
+# Pretrained MoLFormer SMILES encoder + readout head, fine-tuned end to end.
+defaults:
+  - override /readout: mlp
+
+model:
+  name: molformer
+  type: molformer
+  checkpoint: ibm-research/MoLFormer-XL-both-10pct
+  max_length: 202
+  freeze_encoder: false
+  encoder_lr: 1.0e-5
+  readout_lr: 1.0e-3
+
+train:
+  epochs: 20
+  batch_size: 8
+  weight_decay: 1.0e-4
+  grad_clip: 1.0

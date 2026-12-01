@@ -3,6 +3,7 @@
 To add a head, write a class taking (in_dim, n_targets, **options), register it in
 READOUTS and add conf/readout/<name>.yaml. Use it with e.g. readout=<name>."""
 from torch import nn
+from .residual_readout import ResidualMLPReadout
 
 
 class LinearReadout(nn.Module):
@@ -29,7 +30,11 @@ class MLPReadout(nn.Module):
         return self.mlp(x)
 
 
-READOUTS = {'linear': LinearReadout, 'mlp': MLPReadout}
+READOUTS = {
+    'linear': LinearReadout,
+    'mlp': MLPReadout,
+    'residual_mlp': ResidualMLPReadout,
+}
 
 
 def build_readout(cfg, in_dim, n_targets):
