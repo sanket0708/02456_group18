@@ -1,0 +1,8 @@
+# Transformer encoder over modality tokens followed by an MLP.
+type: transformer
+hidden_dim: 512
+num_layers: 3
+dropout: 0.1
+nhead: 4
+transformer_layers: 1
+dim_feedforward: 512

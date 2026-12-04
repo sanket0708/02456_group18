@@ -1,0 +1,6 @@
+# CLS and pooled modality representation fusion.
+type: fusion
+hidden_dim: 256
+num_layers: 2
+dropout: 0.3
+pooling: attention

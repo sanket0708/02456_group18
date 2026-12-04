@@ -1,0 +1,5 @@
+# Attention pooling over modality embeddings followed by an MLP.
+type: attention
+hidden_dim: 512
+num_layers: 3
+dropout: 0.1

@@ -1,0 +1,23 @@
+# @package _global_
+
+defaults:
+  - override /readout: mlp
+
+model:
+  name: mol_jepa
+  type: mol_jepa
+  cache: mol_jepa.npz
+  representation: cls
+  readout_lr: 1.0e-3
+  normalization: none
+
+train:
+  epochs: 50
+  batch_size: 64
+  weight_decay: 1.0e-4
+  grad_clip: 1.0
+  pos_weight_mode: none
+
+# Final evaluation only; disable during tuning.
+evaluate_test: true
+checkpoint_run: null
